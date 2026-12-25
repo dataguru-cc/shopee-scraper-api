@@ -2,6 +2,7 @@
 
 Runs DataGuru's Shopee APIs and prints the JSON they return:
   - Shopee Product Details: $0.0022 per successful request ($2.20 per 1,000)
+  - Shopee Product Search: $0.0012 per successful request ($1.20 per 1,000)
 
 Setup:
     pip install -r requirements.txt
@@ -25,10 +26,19 @@ def shopee_product_details(dg):
     )
 
 
+def shopee_product_search(dg):
+    """Shopee Product Search: Search Shopee products by keyword across Southeast Asia and global regional markets (Singapore, Malaysia, Philippines, etc.) and get items with titles, prices, ratings, discount rates, seller locations, and high-resolution images."""
+    return dg.call(
+        "shopee-product-search",
+        query="wireless earbuds",
+    )
+
+
 EXAMPLES = {
     "shopee-product-details": shopee_product_details,
+    "shopee-product-search": shopee_product_search,
 }
-DEFAULT = ['shopee-product-details']
+DEFAULT = ['shopee-product-details', 'shopee-product-search']
 
 
 def main(names):

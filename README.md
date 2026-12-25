@@ -1,14 +1,15 @@
 # Shopee Scraper API
 
-Scrape Shopee with a JSON API. This repo has working Python examples for DataGuru's Shopee scraper API: Shopee Product Details.
+Scrape Shopee with a JSON API. This repo has working Python examples for DataGuru's Shopee scraper APIs: Shopee Product Details and Shopee Product Search.
 
-[DataGuru](https://dataguru.cc) runs the scraping, proxies, retries and parsing, and returns clean JSON. You pay only for successful requests, from $0.0022 per request, out of a prepaid balance: no subscription. New accounts get $1.00 of free credit.
+[DataGuru](https://dataguru.cc) runs the scraping, proxies, retries and parsing, and returns clean JSON. You pay only for successful requests, from $0.0012 per request, out of a prepaid balance: no subscription. New accounts get $1.00 of free credit.
 
 ## Shopee APIs
 
 | API | What it returns | Price | Page |
 | --- | --- | --- | --- |
 | [Shopee Product Details](#shopee-product-details) | Get maximum detailed product data from a Shopee product URL including full specifications, pricing, ratings, high-res images, seller location, promotional badges, and parsed features. | $0.0022 | [https://dataguru.cc/apis/shopee-product-details/](https://dataguru.cc/apis/shopee-product-details/) |
+| [Shopee Product Search](#shopee-product-search) | Search Shopee products by keyword across Southeast Asia and global regional markets (Singapore, Malaysia, Philippines, etc.) and get items with titles, prices, ratings, discount rates, seller locations, and high-resolution images. | $0.0012 | [https://dataguru.cc/apis/shopee-product-search/](https://dataguru.cc/apis/shopee-product-search/) |
 
 ## Quick start
 
@@ -25,7 +26,7 @@ python examples/sdk_example.py shopee-product-details
 
 ## Examples
 
-Every example covers all 1 Shopee API. Pass an API name to run just one; with no name each script runs them all, and each call is billed at the price above.
+Every example covers all 2 Shopee APIs. Pass an API name to run just one; with no name each script runs them all, and each call is billed at the price above.
 
 | File | Style | Run |
 | --- | --- | --- |
@@ -153,6 +154,88 @@ Values are type placeholders from the API's published schema, not real data.
     "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
     "execution_time_ms": 842,
     "endpoint": "Shopee Product Details",
+    "mode": "live",
+    "format": "json",
+    "timestamp": "2026-01-01T12:00:00+00:00"
+  }
+}
+```
+
+</details>
+
+### Shopee Product Search
+
+Search Shopee products by keyword across Southeast Asia and global regional markets (Singapore, Malaysia, Philippines, etc.) and get items with titles, prices, ratings, discount rates, seller locations, and high-resolution images.
+
+- Endpoint: `POST https://api.dataguru.cc/api/v1/shopee/products/search`
+- Price: $0.0012 per successful request ($1.20 per 1,000)
+- Rate limit: 60 requests/minute
+- Page and live playground: https://dataguru.cc/apis/shopee-product-search/
+- Documentation: https://dataguru.cc/documentation/shopee-product-search/
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit` | integer | no | Maximum number of search results to return. Default: `20`. |
+| `page` | integer | no | Page number for pagination. Default: `1`. |
+| `query` | string | yes | Search keywords, e.g. "wireless earbuds" or "mechanical keyboard" |
+| `region` | string | no | Two-letter country/region code (SG, MY, PH, ID, VN, TH, TW, BR). Default: `SG`. |
+
+**Response fields:** `query`, `region`, `domain`, `page`, `page_title`, `total_results`, `returned_results`, `search_url`, `products`, `error`, plus `_metadata`
+
+```bash
+curl -X POST "https://api.dataguru.cc/api/v1/shopee/products/search" \
+  -H "Authorization: Api-Key $DATAGURU_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "wireless earbuds"}'
+```
+
+<details><summary>Response schema</summary>
+
+Values are type placeholders from the API's published schema, not real data.
+
+```json
+{
+  "query": "string",
+  "region": "string",
+  "domain": "string",
+  "page": 0,
+  "page_title": "string",
+  "total_results": 0,
+  "returned_results": 0,
+  "search_url": "https://example.com/...",
+  "products": [
+    {
+      "item_id": "1234567890",
+      "shop_id": "1234567890",
+      "title": "string",
+      "brand": "string",
+      "url": "https://example.com/...",
+      "price": 0.0,
+      "original_price": 0.0,
+      "currency": "USD",
+      "currency_symbol": "string",
+      "discount_percentage": 0,
+      "discount_label": "string",
+      "rating": 0.0,
+      "seller_location": "string",
+      "is_local_delivery": false,
+      "warranty": "string",
+      "image": "string",
+      "image_webp": "string",
+      "badges": [
+        "string"
+      ],
+      "is_mall": false,
+      "is_preferred": false,
+      "display_model_id": "1234567890",
+      "extra_params": {}
+    }
+  ],
+  "error": "string",
+  "_metadata": {
+    "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
+    "execution_time_ms": 842,
+    "endpoint": "Shopee Product Search",
     "mode": "live",
     "format": "json",
     "timestamp": "2026-01-01T12:00:00+00:00"
