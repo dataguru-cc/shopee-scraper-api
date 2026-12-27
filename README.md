@@ -45,7 +45,7 @@ Get maximum detailed product data from a Shopee product URL including full speci
 
 - Endpoint: `POST https://api.dataguru.cc/api/v1/shopee/products/details`
 - Price: $0.0022 per successful request ($2.20 per 1,000)
-- Rate limit: 60 requests/minute
+- Rate limit: 100 requests/minute
 - Page and live playground: https://dataguru.cc/apis/shopee-product-details/
 - Documentation: https://dataguru.cc/documentation/shopee-product-details/
 
@@ -169,7 +169,7 @@ Search Shopee products by keyword across Southeast Asia and global regional mark
 
 - Endpoint: `POST https://api.dataguru.cc/api/v1/shopee/products/search`
 - Price: $0.0012 per successful request ($1.20 per 1,000)
-- Rate limit: 60 requests/minute
+- Rate limit: 100 requests/minute
 - Page and live playground: https://dataguru.cc/apis/shopee-product-search/
 - Documentation: https://dataguru.cc/documentation/shopee-product-search/
 
