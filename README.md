@@ -8,7 +8,7 @@ Scrape Shopee with a JSON API. This repo has working Python examples for DataGur
 
 | API | What it returns | Price | Page |
 | --- | --- | --- | --- |
-| [Shopee Product Details](#shopee-product-details) | Get maximum detailed product data from a Shopee product URL including full specifications, pricing, ratings, high-res images, seller location, promotional badges, and parsed features. | $0.0022 | [https://dataguru.cc/apis/shopee-product-details/](https://dataguru.cc/apis/shopee-product-details/) |
+| [Shopee Product Details](#shopee-product-details) | Get maximum detailed product data from a Shopee product URL including full specifications, pricing, ratings, high-res images, seller location, promotional badges, and parsed features. | $0.0021 | [https://dataguru.cc/apis/shopee-product-details/](https://dataguru.cc/apis/shopee-product-details/) |
 | [Shopee Product Search](#shopee-product-search) | Search Shopee products by keyword across Southeast Asia and global regional markets (Singapore, Malaysia, Philippines, etc.) and get items with titles, prices, ratings, discount rates, seller locations, and high-resolution images. | $0.0012 | [https://dataguru.cc/apis/shopee-product-search/](https://dataguru.cc/apis/shopee-product-search/) |
 
 ## Quick start
@@ -44,7 +44,7 @@ All requests use the header `Authorization: Api-Key YOUR_API_KEY`. Errors return
 Get maximum detailed product data from a Shopee product URL including full specifications, pricing, ratings, high-res images, seller location, promotional badges, and parsed features.
 
 - Endpoint: `POST https://api.dataguru.cc/api/v1/shopee/products/details`
-- Price: $0.0022 per successful request ($2.20 per 1,000)
+- Price: $0.0021 per successful request ($2.10 per 1,000)
 - Rate limit: 100 requests/minute
 - Page and live playground: https://dataguru.cc/apis/shopee-product-details/
 - Documentation: https://dataguru.cc/documentation/shopee-product-details/
