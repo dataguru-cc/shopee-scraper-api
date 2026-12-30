@@ -19,7 +19,7 @@ from pathlib import Path
 from dataguru import DataGuru, DataGuruError
 
 def shopee_product_details(dg):
-    """Shopee Product Details: Get maximum detailed product data from a Shopee product URL including full specifications, pricing, ratings, high-res images, seller location, promotional badges, and parsed features."""
+    """Shopee Product Details: Get detailed product data from a Shopee product URL, including title, description, all images, variations with stock status, attributes, specifications, ratings and seller location. Prices are not included because Shopee shows them only to logged-in shoppers, so the price fields are usually null."""
     return dg.call(
         "shopee-product-details",
         product_url="https://shopee.sg/🔥ready-stock🔥-Wireless-Mouse-2.4Ghz-Receiver-Optical-Adjustable-Silent-led-usb-Rechargeable-for-Laptop-notebook-鼠标-i.520130789.12815045869",
